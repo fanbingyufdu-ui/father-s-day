@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爸爸，2026父亲节快乐！</title>
+    <!-- 引入 Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts 字体库 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a, #1e1b4b, #311042);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --gold: #d4af37;
+            --rose: #f43f5e;
+            --navy: #1e3a8a;
+            --text-dark: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent; /* 清除移动端点击高亮 */
+        }
+
+        body {
+            font-family: 'Poppins', 'Noto Serif SC', serif;
+            background: var(--bg-gradient);
+            background-size: 400% 400%;
+            animation: gradientMove 20s ease infinite;
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 飘落爱心和微光 */
+        #ambient-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 92%;
+            max-width: 800px;
+            margin: 30px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* 音乐盒组件 */
+        .music-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+
+        .music-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .music-icon {
+            animation: spin 5s linear infinite;
+            color: var(--gold);
+        }
+
+        .music-icon.paused {
+            animation-play-state: paused;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .music-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            outline: none;
+        }
+
+        /* 头部欢迎区 */
+        header {
+            text-align: center;
+            color: white;
+            padding: 20px 0;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #ffffff, #ffe082, #ff8a80);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            margin-bottom: 10px;
+        }
+
+        /* 核心卡片共有样式 */
+        .glass-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+        }
+
+        /* 感谢信 */
+        .letter-title {
+            font-size: 1.4rem;
+            color: var(--navy);
+            font-weight: 700;
+            border-bottom: 2px dashed #cbd5e1;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .letter-p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #334155;
+            margin-bottom: 15px;
+            text-indent: 2em;
+            text-align: justify;
+        }
+
+        .signature-box {
+            text-align: right;
+            margin-top: 35px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+
+        .signature-names {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        /* 时光纪念照片墙 */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .photo-frame {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            transform: rotate(var(--rotation));
+            transition: transform 0.3s;
+        }
+
+        .photo-frame:hover {
+            transform: rotate(0deg) scale(1.05);
+            z-index: 5;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 4px;
+            background: #e2e8f0; /* 无图时的占位背景 */
+        }
+
+        .photo-caption {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            margin-top: 8px;
+            font-weight: bold;
+        }
+
+        /* 爸爸的超能力面板 */
+        .attribute-title {
+            font-size: 1.3rem;
+            color: var(--navy);
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .bar-group {
+            margin-bottom: 20px;
+        }
+
+        .bar-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+
+        .bar-bg {
+            background: #e2e8f0;
+            height: 14px;
+            border-radius: 7px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--navy), var(--rose));
+            width: 0%; /* JS 动态加载动画 */
+            border-radius: 7px;
+            transition: width 1.5s cubic-bezier(0.1, 0.8, 0.3, 1);
+        }
+
+        /* 专属特权券 */
+        .coupon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .coupon-item {
+            background: #fffcf5;
+            border: 2px dashed var(--gold);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .coupon-item:active {
+            transform: scale(0.95);
+        }
+
+        .coupon-item.used {
+            background: #cbd5e1 !important;
+            border-color: #94a3b8 !important;
+            cursor: default;
+        }
+
+        .coupon-item.used * {
+            color: #64748b !important;
+        }
+
+        .coupon-use-btn {
+            margin-top: 12px;
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        /* 爱心收集罐 */
+        .jar-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .jar-icon-box {
+            font-size: 4rem;
+            color: var(--rose);
+            cursor: pointer;
+            position: relative;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* 点击飘心动画特效 */
+        .floating-heart {
+            position: fixed;
+            z-index: 9999;
+            color: var(--rose);
+            pointer-events: none;
+            animation: floatUp 1.2s ease-out forwards;
+            font-size: 1.5rem;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) scale(1.4) rotate(20deg);
+                opacity: 0;
+            }
+        }
+
+        /* 页脚 */
+        footer {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+            padding: 40px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 柔和的星光/雨滴背景 canvas -->
+    <canvas id="ambient-canvas"></canvas>
+
+    <div class="container">
+        <!-- 音乐播放盒 -->
+        <div class="music-box">
+            <div class="music-info">
+                <i class="fa-solid fa-compact-disc music-icon" id="disc"></i>
+                <span>背景音乐：《父亲》- 纯音乐</span>
+            </div>
+            <!-- 可以将此处的 src 链接替换为您喜欢的 MP3 音乐链接 -->
+            <audio id="bgm" loop src="https://assets.mixkit.co/music/preview/mixkit-beautiful-dream-493.mp3"></audio>
+            <button class="music-btn" onclick="toggleMusic()">
+                <i class="fa-solid fa-play" id="play-btn"></i>
+            </button>
+        </div>
+
+        <!-- 头部 -->
+        <header>
+            <i class="fa-solid fa-user-shield" style="font-size: 3rem; color: var(--gold);"></i>
+            <h1 class="hero-title">父亲节快乐</h1>
+            <p>2026 · 给世界上最棒的爸爸的一份礼物</p>
+        </header>
+
+        <!-- 第一板块：情深感谢信 -->
+        <div class="glass-card">
+            <div class="letter-title">致我们最敬爱的爸爸：</div>
+            <p class="letter-p">
+                在我们的生命里，您一直像一座沉默的大山，不用太多的言语，却用最宽厚的脊梁，为我们遮挡了所有的风雨。您那一双长满茧子的手，牵着我们走过了最漫长的童年。
+            </p>
+            <p class="letter-p">
+                过去我们常听您讲那过去的事，听您谈起责任和生活。如今，我们慢慢长大，也终于懂得了您额头上那每一道皱纹里，都写满了对这个家沉甸甸的爱。
+            </p>
+            <p class="letter-p">
+                感谢您多年来不求回报的默默付出。在今天这个温暖的节日里，我们想对您说：爸爸，您辛苦了！我们爱您，祝您永远健康快乐！
+            </p>
+            <div class="signature-box">
+                <div class="signature-names">爱您的儿女：范清爽、范炳钰 敬上</div>
+                <div style="font-size: 0.9rem; color: var(--text-muted); margin-top: 5px;">2026年 父亲节</div>
+            </div>
+        </div>
+
+        <!-- 第二板块：时光记忆相册 (可替换您自己的照片) -->
+        <div class="glass-card">
+            <h3 class="attribute-title"><i class="fa-solid fa-camera"></i> 我们的时光相册</h3>
+            <div class="photo-gallery">
+                <div class="photo-frame" style="--rotation: -4deg;">
+                    <!-- 如果有照片，可将 src 换成真实的图片路径，如 "./papa1.jpg" -->
+                    <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&q=80&w=400" alt="时光记忆">
+                    <div class="photo-caption">👨‍👦 坚实的依靠</div>
+                </div>
+                <div class="photo-frame" style="--rotation: 3deg;">
+                    <img src="https://images.unsplash.com/photo-1542037104857-ffbb0b9155fb?auto=format&fit=crop&q=80&w=400" alt="时光记忆">
+                    <div class="photo-caption">🏠 温暖的港湾</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第三板块：超能力属性展示 -->
+        <div class="glass-card">
+            <h3 class="attribute-title"><i class="fa-solid fa-chart-line"></i> 爸爸的超能力雷达属性面板</h3>
+            <div class="bar-group">
+                <div class="bar-labels"><span>🛠 无所不能修理力</span><span>100%</span></div>
+                <div class="bar-bg"><div class="bar-fill" data-width="100%"></div></div>
+            </div>
+            <div class="bar-group">
+                <div class="bar-labels"><span>🛡 家人安全守护力</span><span>100%</span></div>
+                <div class="bar-bg"><div class="bar-fill" data-width="100%"></div></div>
+            </div>
+            <div class="bar-group">
+                <div class="bar-labels"><span>🍵 耐心倾听与指导力</span><span>95%</span></div>
+                <div class="bar-bg"><div class="bar-fill" data-width="95%"></div></div>
+            </div>
+            <div class="bar-group">
+                <div class="bar-labels"><span>🍳 隐藏大厨美食力</span><span>90%</span></div>
+                <div class="bar-bg"><div class="bar-fill" data-width="90%"></div></div>
+            </div>
+        </div>
+
+        <!-- 第四板块：专属兑换特权券 -->
+        <div class="glass-card">
+            <h3 class="attribute-title"><i class="fa-solid fa-ticket"></i> 爸爸的专属特权券 (点击兑现)</h3>
+            <div class="coupon-grid">
+                <div class="coupon-item" onclick="useCoupon(this, '捶背捏肩半小时')">
+                    <i class="fa-solid fa-hands-massage" style="font-size: 1.8rem; color: #b7791f;"></i>
+                    <h4 style="margin: 8px 0 5px 0;">捶背捏肩券</h4>
+                    <p style="font-size: 0.8rem; color: #64748b;">享受专属的推拿捏脚服务</p>
+                    <button class="coupon-use-btn">立即兑换</button>
+                </div>
+                <div class="coupon-item" onclick="useCoupon(this, '陪爸喝茶聊天一下午')">
+                    <i class="fa-solid fa-mug-hot" style="font-size: 1.8rem; color: #b7791f;"></i>
+                    <h4 style="margin: 8px 0 5px 0;">陪聊听曲券</h4>
+                    <p style="font-size: 0.8rem; color: #64748b;">听您讲过去的故事，绝不玩手机</p>
+                    <button class="coupon-use-btn">立即兑换</button>
+                </div>
+                <div class="coupon-item" onclick="useCoupon(this, '承包一整天洗碗扫地家务')">
+                    <i class="fa-solid fa-broom" style="font-size: 1.8rem; color: #b7791f;"></i>
+                    <h4 style="margin: 8px 0 5px 0;">家务全包券</h4>
+                    <p style="font-size: 0.8rem; color: #64748b;">今天的洗碗和卫生我们承包了</p>
+                    <button class="coupon-use-btn">立即兑换</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第五板块：爱心收集瓶 -->
+        <div class="glass-card jar-container">
+            <h3 style="color: var(--navy); font-weight: bold;"><i class="fa-solid fa-heart"></i> 孝心蓄力池</h3>
+            <p style="font-size: 0.95rem; color:#475569; text-align:center;">爸爸，每点击一下这颗红心，就代表范清爽、范炳钰对您的感恩+1！</p>
+            <div class="jar-icon-box" onclick="pourLove(event)">
+                <i class="fa-solid fa-heart-crack" id="heart-main" style="display:none;"></i>
+                <i class="fa-solid fa-heart" style="color: var(--rose);"></i>
+            </div>
+            <div style="font-size: 1.2rem; font-weight: bold;">
+                累计爱心值：<span id="love-count" style="color: var(--rose); font-size: 1.5rem;">0</span> ℃
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>© 2026 · 父亲节献礼</p>
+        <p style="margin-top: 5px;">Designed with ❤ by 范清爽 & 范炳钰</p>
+    </footer>
+
+    <script>
+        // 背景环境微光动画
+        const canvas = document.getElementById('ambient-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedY = -(Math.random() * 0.5 + 0.2);
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+            update() {
+                this.y += this.speedY;
+                if (this.y < 0) {
+                    this.y = canvas.height;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 40; i++) {
+            particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // 音乐控制
+        const audio = document.getElementById('bgm');
+        const playBtn = document.getElementById('play-btn');
+        const disc = document.getElementById('disc');
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                playBtn.className = "fa-solid fa-pause";
+                disc.classList.remove('paused');
+            } else {
+                audio.pause();
+                playBtn.className = "fa-solid fa-play";
+                disc.classList.add('paused');
+            }
+        }
+
+        // 属性进度条入场动画
+        const fills = document.querySelectorAll('.bar-fill');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const fill = entry.target;
+                    fill.style.width = fill.getAttribute('data-width');
+                }
+            });
+        }, { threshold: 0.5 });
+
+        fills.forEach(fill => observer.observe(fill));
+
+        // 兑换特权券
+        function useCoupon(element, text) {
+            if (element.classList.contains('used')) return;
+            element.classList.add('used');
+            const btn = element.querySelector('.coupon-use-btn');
+            btn.innerText = "兑换成功 ✔";
+            alert(`🎉 恭喜爸爸成功兑换：[${text}]！范清爽和范炳钰马上为您办到！`);
+        }
+
+        // 孝心蓄力池 + 全屏/点击生成漂浮红心
+        let loveCount = 0;
+        function pourLove(event) {
+            loveCount += 10;
+            document.getElementById('love-count').innerText = loveCount;
+            spawnHeart(event.clientX, event.clientY);
+        }
+
+        // 全屏点击特效
+        document.addEventListener('click', (e) => {
+            // 如果点击的不是按钮或卡券，普通屏幕点击也会飘红心
+            if (!e.target.closest('button') && !e.target.closest('.coupon-item')) {
+                spawnHeart(e.clientX, e.clientY);
+            }
+        });
+
+        function spawnHeart(x, y) {
+            const heart = document.createElement('i');
+            heart.className = 'fa-solid fa-heart floating-heart';
+            // 如果是事件点击，则定位到点击位置，否则随机
+            heart.style.left = `${x || Math.random() * window.innerWidth}px`;
+            heart.style.top = `${y || window.innerHeight - 50}px`;
+            
+            // 随机大小和漂浮角度
+            const size = Math.random() * 1.5 + 1;
+            heart.style.transform = `scale(${size})`;
+            
+            document.body.appendChild(heart);
+
+            // 动画完成后自动删除
+            setTimeout(() => {
+                heart.remove();
+            }, 1200);
+        }
+    </script>
+</body>
+</html>
